@@ -1,0 +1,90 @@
+[workspace]
+authors = ["alejandrofontan <fontanvillacampa@gmail.com>"]
+channels = ["fontan", "https://prefix.dev/conda-forge"]
+name = "colmap_bommie"
+platforms = ["linux-64"]
+version = "0.1.0"
+
+[tasks]
+git-clone = {cmd = "git clone https://github.com/colmap/colmap" }
+setup = {cmd = "pixi run -e vslamlab python Baselines/colmap/colmap_setup.py"}
+install = {cmd = "./Baselines/colmap/build.sh", depends-on = ["git-clone", "setup"]}
+#execute = {cmd = './Baselines/colmap/colmap_reconstruction.sh'}
+
+[system-requirements]
+cuda = "12.6"
+
+
+[dependencies]
+# CUDA Build Tools
+cuda-compiler = "*"
+cuda-version = "12.6.*"
+cuda-cudart-dev = "*"
+cuda-crt = "*"
+libcusparse-dev = "*"
+cuda-driver-dev = "*"
+cuda-nvcc = "*"
+cuda-nvrtc-dev = "*"
+cuda-nvtx = "*"
+cuda-nvtx-dev = "*"
+cuda-nvml-dev = "*"
+cuda-profiler-api = "*"
+
+# CUDA Libraries
+cudnn = "*"
+libcublas-dev = "*"
+libcudss-dev = "*"
+libcufile-dev = "*"
+libcufft-dev = "*"
+libcurand-dev = "*"
+libcusolver-dev = "*"
+cusparselt = "*"
+libnvjitlink = "*"
+
+# x11 dependencies
+xorg-libxext = "*"
+xorg-libx11 = "*"
+xorg-libxfixes = "*"
+xorg-libxrender = "*"
+xorg-libice = "*"
+xorg-libsm = "*"
+xorg-libxdmcp = "*"
+xorg-libxau = "*"
+xorg-xorgproto = "*"
+libxkbcommon = "*"
+
+cxx-compiler = "*"
+c-compiler = "*"
+ninja = "*"
+cmake = "*"
+pkg-config = "*"
+make = "*"
+
+libblas = "*"
+libcblas = "*"
+libboost-devel = "*"
+suitesparse = "*"
+eigen = "*"
+freeimage = "*"
+glog = "*"
+gflags = "*"
+glew = "*"
+cgal-cpp = "*"
+ceres-solver = {channel="fontan"}
+
+libgomp = "*"
+libxcb = "*"
+libglu = "*"
+llvm-openmp = "*"
+
+qt-main = "*"
+git = "*"
+flann = "*"
+sqlite = "*"
+vlfeat = "*"
+gmp = "*"
+lz4-c = "*"
+metis = "*"
+
+libgl-devel = "*"
+libopengl-devel = "*"
